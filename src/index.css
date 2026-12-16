@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap');
+
+:root {
+  --cream: #fbf7f0;
+  --ink: #1b1411;
+  --muted: #7d726a;
+  --line: #e5ddd3;
+  --orange: #e98a36;
+  --orange-light: #ffc573;
+  --red: #d84a30;
+  --sans: 'Inter', 'Segoe UI', sans-serif;
+  --serif: 'Inter', 'Segoe UI', sans-serif;
+  --script: 'Pacifico', 'Brush Script MT', cursive;
+
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--cream);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: var(--cream);
+  background: var(--red);
+}
