@@ -2,30 +2,63 @@ import { useState, type FormEvent } from 'react'
 import './App.css'
 
 const menuItems = [
-  { name: 'Burger', image: '/images/food-burger.jpg', alt: 'Stacked cheeseburger with fresh lettuce and tomato' },
-  { name: 'Pizza', image: '/images/food-pizza.jpg', alt: 'Freshly baked pizza with tomato and herbs' },
-  { name: 'Fried Rice', image: '/images/food-rice.jpg', alt: 'Fried rice with vegetables, served on a white plate' },
-  { name: 'Grilled Chicken', image: '/images/food-grilled-chicken.jpg', alt: 'Grilled chicken served with vegetables and lemon' },
-  { name: 'Grilled Turkey', image: '/images/grilled-turkey.jpeg', alt: 'Grilled turkey with charred vegetables and pickled onions' },
-  { name: 'Milkshake & Parfait', image: '/images/flyer-4.jpg', alt: 'Chocolate milkshake and fruit parfait' },
+  { name: 'Burger', emoji: '🍔', image: '/images/food-burger.jpg', alt: 'Stacked cheeseburger with fresh lettuce and tomato' },
+  { name: 'Pizza', emoji: '🍕', image: '/images/food-pizza.jpg', alt: 'Freshly baked pizza with tomato and herbs' },
+  { name: 'Fried Rice', emoji: '🍚', image: '/images/food-rice.jpg', alt: 'Fried rice with vegetables, served on a white plate' },
+  { name: 'Grilled Chicken', emoji: '🍗', image: '/images/food-grilled-chicken.jpg', alt: 'Grilled chicken served with vegetables and lemon' },
+  { name: 'Grilled Turkey', emoji: '🔥', image: '/images/grilled-turkey.jpeg', alt: 'Grilled turkey with charred vegetables and pickled onions' },
+  { name: 'Milkshake & Parfait', emoji: '🥤', image: '/images/flyer-4.jpg', alt: 'Chocolate milkshake and fruit parfait' },
 ]
 
 const menuCategories = [
   {
     title: 'Grill & street food',
-    items: ['Kilishi & dry meat', 'Shawarma — beef, chicken or jumbo', 'Chicken & chips'],
+    emoji: '🌶️',
+    items: [
+      { name: 'Kilishi & dry meat', emoji: '🥩' },
+      { name: 'Peppered prepared meat', emoji: '🌶️' },
+      { name: 'Shawarma — beef, chicken or jumbo', emoji: '🌯' },
+      { name: 'Chicken & chips', emoji: '🍗' },
+      { name: 'Snail snack', emoji: '🐌' },
+      { name: 'Beef snack', emoji: '🥩' },
+      { name: 'Fries', emoji: '🍟' },
+      { name: 'Loaded fries', emoji: '🧀' },
+    ],
   },
   {
     title: 'Rice & good things',
+    emoji: '🍚',
     items: [
-      'Fried, asun-fried & stir-fried rice',
-      'Rice & stew — chicken, turkey or beef',
-      'Chicken wing or lap with coleslaw',
+      { name: 'Fried, asun-fried & stir-fried rice', emoji: '🍛' },
+      { name: 'Rice & stew — chicken, turkey or beef', emoji: '🍲' },
+      { name: 'Chicken wing or lap with coleslaw', emoji: '🍗' },
+    ],
+  },
+  {
+    title: 'Local comfort food',
+    emoji: '🍳',
+    items: [
+      { name: 'Yam & egg sauce', emoji: '🍠' },
+      { name: 'Spaghetti', emoji: '🍝' },
+      { name: 'Noodles', emoji: '🍜' },
+    ],
+  },
+  {
+    title: 'Pepper soup',
+    emoji: '🥣',
+    items: [
+      { name: 'Chicken pepper soup', emoji: '🍗' },
+      { name: 'Turkey pepper soup', emoji: '🍲' },
     ],
   },
   {
     title: 'Fresh & sweet',
-    items: ['Salad — mini, big or bowl', 'Milkshake & parfait', 'Ask us what’s fresh today'],
+    emoji: '🍓',
+    items: [
+      { name: 'Salad — mini, big or bowl', emoji: '🥗' },
+      { name: 'Milkshake & parfait', emoji: '🥤' },
+      { name: 'Ask us what’s fresh today', emoji: '✨' },
+    ],
   },
 ]
 
@@ -36,10 +69,15 @@ const orderCategories = [
     items: [
       'Kilishi',
       'Dry Meat',
+      'Peppered Prepared Meat',
       'Shawarma — Beef',
       'Shawarma — Chicken',
       'Shawarma — Jumbo',
       'Chicken & Chips',
+      'Snail Snack',
+      'Beef Snack',
+      'Fries',
+      'Loaded Fries',
     ],
   },
   {
@@ -53,6 +91,14 @@ const orderCategories = [
       'Chicken Wing with Coleslaw',
       'Chicken Lap with Coleslaw',
     ],
+  },
+  {
+    title: 'Local comfort food',
+    items: ['Yam & Egg Sauce', 'Spaghetti', 'Noodles'],
+  },
+  {
+    title: 'Pepper soup',
+    items: ['Chicken Pepper Soup', 'Turkey Pepper Soup'],
   },
   {
     title: 'Fresh & sweet',
@@ -246,7 +292,7 @@ function App() {
                 <span className="menu-arrow"><ArrowIcon diagonal /></span>
               </a>
               <div className="menu-card-title">
-                <h3>{item.name}</h3>
+                <h3><span aria-hidden="true">{item.emoji}</span> {item.name}</h3>
                 <span aria-hidden="true">✳</span>
               </div>
               <button
@@ -277,9 +323,14 @@ function App() {
             <article className="category-card" key={category.title}>
               <span className="category-number">0{index + 1}</span>
               <div>
-                <h3>{category.title}</h3>
+                <h3><span className="category-emoji" aria-hidden="true">{category.emoji}</span>{category.title}</h3>
                 <ul>
-                  {category.items.map((item) => <li key={item}>{item}</li>)}
+                  {category.items.map((item) => (
+                    <li key={item.name}>
+                      <span className="category-item-emoji" aria-hidden="true">{item.emoji}</span>
+                      {item.name}
+                    </li>
+                  ))}
                 </ul>
               </div>
               <span className="category-spark" aria-hidden="true">✳</span>
