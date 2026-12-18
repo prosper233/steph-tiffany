@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react'
 import './App.css'
 
 const menuItems = [
-  { name: 'Burger', emoji: '🍔', image: '/images/food-burger.jpg', alt: 'Stacked cheeseburger with fresh lettuce and tomato' },
   { name: 'Pizza', emoji: '🍕', image: '/images/food-pizza.jpg', alt: 'Freshly baked pizza with tomato and herbs' },
+  { name: 'Burger', emoji: '🍔', image: '/images/food-burger.jpg', alt: 'Stacked cheeseburger with fresh lettuce and tomato' },
   { name: 'Fried Rice', emoji: '🍚', image: '/images/food-rice.jpg', alt: 'Fried rice with vegetables, served on a white plate' },
   { name: 'Grilled Chicken', emoji: '🍗', image: '/images/food-grilled-chicken.jpg', alt: 'Grilled chicken served with vegetables and lemon' },
   { name: 'Grilled Turkey', emoji: '🔥', image: '/images/grilled-turkey.jpeg', alt: 'Grilled turkey with charred vegetables and pickled onions' },
@@ -12,99 +12,112 @@ const menuItems = [
 
 const menuCategories = [
   {
-    title: 'Grill & street food',
-    emoji: '🌶️',
+    title: 'Pizza, burger & more',
+    emoji: '🍕',
     items: [
-      { name: 'Kilishi & dry meat', emoji: '🥩' },
-      { name: 'Peppered prepared meat', emoji: '🌶️' },
-      { name: 'Shawarma — beef, chicken or jumbo', emoji: '🌯' },
-      { name: 'Chicken & chips', emoji: '🍗' },
-      { name: 'Snail snack', emoji: '🐌' },
-      { name: 'Beef snack', emoji: '🥩' },
-      { name: 'Fries', emoji: '🍟' },
+      { name: 'Pizza', emoji: '🍕' },
+      { name: 'Burger', emoji: '🍔' },
+      { name: 'Shawarma — Beef', emoji: '🌯' },
+      { name: 'Shawarma — Chicken', emoji: '🌯' },
+      { name: 'Shawarma — Jumbo', emoji: '🌯' },
+      { name: 'Sandwich', emoji: '🥪' },
       { name: 'Loaded fries', emoji: '🧀' },
+      { name: 'Fries', emoji: '🍟' },
     ],
   },
   {
-    title: 'Rice & good things',
-    emoji: '🍚',
-    items: [
-      { name: 'Fried, asun-fried & stir-fried rice', emoji: '🍛' },
-      { name: 'Rice & stew — chicken, turkey or beef', emoji: '🍲' },
-      { name: 'Chicken wing or lap with coleslaw', emoji: '🍗' },
-    ],
-  },
-  {
-    title: 'Local comfort food',
-    emoji: '🍳',
-    items: [
-      { name: 'Yam & egg sauce', emoji: '🍠' },
-      { name: 'Spaghetti', emoji: '🍝' },
-      { name: 'Noodles', emoji: '🍜' },
-    ],
-  },
-  {
-    title: 'Pepper soup',
+    title: 'Pepper soup specials',
     emoji: '🥣',
     items: [
       { name: 'Chicken pepper soup', emoji: '🍗' },
       { name: 'Turkey pepper soup', emoji: '🍲' },
+      { name: 'Assorted pepper soup', emoji: '🥣' },
     ],
   },
   {
-    title: 'Fresh & sweet',
+    title: 'Traditional soup',
+    emoji: '🍲',
+    items: [
+      { name: 'Egusi', emoji: '🍲' },
+      { name: 'Okro', emoji: '🥣' },
+      { name: 'Oha', emoji: '🍃' },
+      { name: 'Nsala', emoji: '🥣' },
+      { name: 'Other Nigerian soups', emoji: '🇳🇬' },
+    ],
+  },
+  {
+    title: 'Fresh & treats',
     emoji: '🍓',
     items: [
-      { name: 'Salad — mini, big or bowl', emoji: '🥗' },
-      { name: 'Milkshake & parfait', emoji: '🥤' },
+      { name: 'Coleslaw', emoji: '🥬' },
+      { name: 'Fresh salad', emoji: '🥗' },
+      { name: 'Salad — Mini', emoji: '🥗' },
+      { name: 'Salad — Big', emoji: '🥗' },
+      { name: 'Salad — Bowl', emoji: '🥗' },
+      { name: 'Parfaits', emoji: '🍨' },
+      { name: 'Milk shakes', emoji: '🥤' },
+      { name: 'Milkshake & Parfait', emoji: '🍨' },
+      { name: 'Yoghurt', emoji: '🥛' },
+      { name: 'Other refreshing treats', emoji: '🍓' },
       { name: 'Ask us what’s fresh today', emoji: '✨' },
+    ],
+  },
+  {
+    title: 'Rice dishes',
+    emoji: '🍚',
+    items: [
+      { name: 'Jollof rice', emoji: '🍚' },
+      { name: 'Fried Rice', emoji: '🍛' },
+      { name: 'Asun fried rice', emoji: '🌶️' },
+      { name: 'Jambalaya rice', emoji: '🍲' },
+      { name: 'White rice & turkey stew (any protein option)', emoji: '🍗' },
+      { name: 'Stir-Fried Rice', emoji: '🥘' },
+      { name: 'Rice & stew — chicken', emoji: '🍲' },
+      { name: 'Rice & stew — turkey', emoji: '🍲' },
+      { name: 'Rice & stew — beef', emoji: '🍲' },
+      { name: 'Chicken wing with coleslaw', emoji: '🍗' },
+      { name: 'Chicken lap with coleslaw', emoji: '🍗' },
+    ],
+  },
+  {
+    title: 'Local favourites',
+    emoji: '🍳',
+    items: [
+      { name: 'Noodles & egg (protein of choice)', emoji: '🍜' },
+      { name: 'Spaghetti', emoji: '🍝' },
+      { name: 'Fried yam & egg sauce', emoji: '🍠' },
+      { name: 'Plantain & egg sauce', emoji: '🍌' },
+      { name: 'Boiled yam & egg sauce', emoji: '🍠' },
+      { name: 'Yam & egg sauce', emoji: '🍳' },
+    ],
+  },
+  {
+    title: 'Grills & street eats',
+    emoji: '🌶️',
+    items: [
+      { name: 'Chicken', emoji: '🍗' },
+      { name: 'Turkey', emoji: '🍗' },
+      { name: 'Beef snack', emoji: '🥩' },
+      { name: 'Snail snack', emoji: '🐌' },
+      { name: 'Suya', emoji: '🌶️' },
+      { name: 'Dry meats', emoji: '🥩' },
+      { name: 'Old layer full chicken', emoji: '🍗' },
+      { name: 'Half chicken', emoji: '🍗' },
+      { name: 'Full chicken', emoji: '🍗' },
+      { name: 'Guinea fowl (add-ons)', emoji: '🦃' },
+      { name: 'Grilled Chicken', emoji: '🔥' },
+      { name: 'Grilled Turkey', emoji: '🔥' },
+      { name: 'Kilishi', emoji: '🥩' },
+      { name: 'Peppered prepared meat', emoji: '🌶️' },
+      { name: 'Chicken & chips', emoji: '🍟' },
     ],
   },
 ]
 
-const orderCategories = [
-  { title: 'Featured menu', items: menuItems.map((item) => item.name) },
-  {
-    title: 'Grill & street food',
-    items: [
-      'Kilishi',
-      'Dry Meat',
-      'Peppered Prepared Meat',
-      'Shawarma — Beef',
-      'Shawarma — Chicken',
-      'Shawarma — Jumbo',
-      'Chicken & Chips',
-      'Snail Snack',
-      'Beef Snack',
-      'Fries',
-      'Loaded Fries',
-    ],
-  },
-  {
-    title: 'Rice & good things',
-    items: [
-      'Asun-Fried Rice',
-      'Stir-Fried Rice',
-      'Rice & Stew — Chicken',
-      'Rice & Stew — Turkey',
-      'Rice & Stew — Beef',
-      'Chicken Wing with Coleslaw',
-      'Chicken Lap with Coleslaw',
-    ],
-  },
-  {
-    title: 'Local comfort food',
-    items: ['Yam & Egg Sauce', 'Spaghetti', 'Noodles'],
-  },
-  {
-    title: 'Pepper soup',
-    items: ['Chicken Pepper Soup', 'Turkey Pepper Soup'],
-  },
-  {
-    title: 'Fresh & sweet',
-    items: ['Milkshake', 'Parfait', 'Salad — Mini', 'Salad — Big', 'Salad — Bowl'],
-  },
-]
+const orderCategories = menuCategories.map((category) => ({
+  title: category.title,
+  items: category.items.map((item) => item.name),
+}))
 
 const orderOptions = orderCategories.flatMap((category) => category.items)
 
